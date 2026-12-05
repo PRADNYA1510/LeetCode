@@ -1,12 +1,23 @@
 class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
-        HashMap<String,List<String>> hm = new HashMap<>();
-        for(int i = 0 ;i<strs.length;i++){
+        HashMap<String,List<String>> map = new HashMap<String,List<String>>();
+        List<List<String>> result = new ArrayList<>();
+        for(int i=0;i<strs.length;i++){
             char[] chars = strs[i].toCharArray();
             Arrays.sort(chars);
-            String result = String.valueOf(chars);
-            hm.computeIfAbsent(result,key -> new ArrayList<>()).add(strs[i]);
+            String word = new String(chars);
+            if(map.containsKey(word)){
+                List<String> newWord = map.get(word);
+                newWord.add(strs[i]);
+            }
+            else{
+               List<String> newWord = new ArrayList<>();
+               newWord.add(strs[i]);
+               map.put(word, newWord);
+            }
         }
-        return new ArrayList<>(hm.values());
+        result.addAll(map.values());
+        return result;
+        
     }
 }
